@@ -1,5 +1,9 @@
 # LocalSatur AI
 
+<p align="center">
+  <img src="media/logo.png" alt="LocalSatur AI" width="420">
+</p>
+
 LocalSatur AI is an AI-powered coding assistant that runs inside Visual Studio Code. It provides a workspace-aware conversation interface, streaming responses, Ask/Plan/Agent modes, tool execution, and resumable Agent work.
 
 ## Core capabilities
