@@ -67,7 +67,7 @@ You can also open the [Marketplace listing](https://marketplace.visualstudio.com
 
 ### VSIX
 
-1. Download `localsatur-ai-0.1.0.vsix`.
+1. Download `localsatur-ai-0.1.1.vsix`.
 2. In VS Code, open the Command Palette.
 3. Run **Extensions: Install from VSIX...**.
 4. Select the downloaded package.
@@ -125,6 +125,20 @@ Tool calls can require approval. Cancellation remains available while a provider
 - **Approval prompts:** review the permission mode and terminal sandbox settings.
 - **Iteration limit:** use Resume or adjust Agent iteration and continuation settings.
 - **Build output missing:** run `npm run compile` before launching or packaging.
+
+## Development validation
+
+From the repository root:
+
+```powershell
+npm ci
+npm run compile
+npm run lint
+npm test
+npm run package
+```
+
+`npm run package` produces `localsatur-ai-0.1.1.vsix` and runs the TypeScript compilation first. The package entrypoint is `out/extension.js`.
 
 ## Links
 

@@ -1,5 +1,23 @@
 # Change Log
 
+## [0.1.1] - 2027-01-02
+
+### Fixed
+
+- Moved LocalSatur AI's Chat view from the Activity Bar to the VS Code Secondary Side Bar, alongside Copilot Chat.
+- Fixed clean-install activation failure caused by an unbundled `undici` dependency in the VSIX.
+- Bundled the production extension entrypoint into `out/extension.js` so marketplace installs do not depend on workspace `node_modules`.
+- Restored production command registration for New Conversation, Stop Generation, Open Settings, and chat submission.
+- Registered core commands at the start of extension activation so UI controls and Command Palette commands are available after startup failures or window reloads.
+- Added a direct webview command bridge for `localsatur.chat:send`.
+- Added provider methods for New Conversation and Stop Generation that cancel or clear the live chat safely.
+- Updated VS Code activation events so view and command activation both initialize the production extension entrypoint.
+
+### Improved
+
+- Added activation, command-registration, and Webview command-path coverage to the extension test suite.
+- Clarified package and webview validation steps in the README.
+
 ## [0.1.0] - 2027-01-01
 
 ### Added
@@ -27,6 +45,7 @@
 - Graceful iteration-limit reporting and resumable execution state.
 - Provider registry refresh when credentials or endpoints change.
 - Workspace search with source-first scoping and generated-directory exclusions.
+- Repository tooling now includes declared linting, VSIX packaging, test-host, TypeScript, and esbuild dependencies.
 
 ### Fixed
 

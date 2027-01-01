@@ -2,7 +2,7 @@
 	"name": "localsatur-ai",
 	"displayName": "LocalSatur AI",
 	"description": "Conversational AI coding assistant with live streaming, tool calling and Ask/Plan/Agent modes.",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"publisher": "LocalSaturAI",
 	"license": "MIT",
 	"repository": {
@@ -29,11 +29,15 @@
 	"main": "./out/extension.js",
 	"icon": "media/icon.png",
 	"activationEvents": [
-		"onView:localsatur.chatView"
+		"onView:localsatur.chatView",
+		"onCommand:localsatur.newConversation",
+		"onCommand:localsatur.stopGeneration",
+		"onCommand:localsatur.openSettings",
+		"onCommand:localsatur.chat:send"
 	],
 	"contributes": {
 		"viewsContainers": {
-			"activitybar": [
+			"secondarySidebar": [
 				{
 					"id": "localsatur",
 					"title": "LocalSatur AI",
@@ -129,107 +133,561 @@
 					"default": false,
 					"description": "Execute tools without asking for confirmation."
 				},
-				"localsatur.ollama.host": { "type": "string", "default": "http://localhost:11434", "description": "Ollama server URL." },
-				"localsatur.ollama.model": { "type": "string", "default": "", "description": "Selected Ollama model." },
-				"localsatur.ollama.temperature": { "type": "number", "default": 0.2, "minimum": 0, "maximum": 2, "description": "Ollama sampling temperature." },
-				"localsatur.ollama.contextLength": { "type": "number", "default": 16384, "minimum": 1, "description": "Ollama context window size." },
-				"localsatur.ollama.thinking": { "type": "boolean", "default": false, "description": "Enable Ollama reasoning/thinking output when supported." },
-				"localsatur.opencode.cliPath": { "type": "string", "default": "opencode", "description": "OpenCode CLI executable or path." },
-				"localsatur.opencode.model": { "type": "string", "default": "", "description": "Selected OpenCode CLI model." },
-				"localsatur.opencode.timeoutSeconds": { "type": "number", "default": 300, "minimum": 1, "description": "OpenCode invocation timeout." },
-				"localsatur.providers.openai.baseUrl": { "type": "string", "default": "https://api.openai.com/v1", "description": "OpenAI API base URL." },
-				"localsatur.providers.openai.model": { "type": "string", "default": "", "description": "Selected OpenAI model." },
-				"localsatur.providers.openai.apiKey": { "type": "string", "default": "", "description": "OpenAI API key." },
-				"localsatur.providers.anthropic.baseUrl": { "type": "string", "default": "https://api.anthropic.com", "description": "Anthropic API base URL." },
-				"localsatur.providers.anthropic.model": { "type": "string", "default": "", "description": "Selected Anthropic model." },
-				"localsatur.providers.anthropic.apiKey": { "type": "string", "default": "", "description": "Anthropic API key." },
-				"localsatur.providers.gemini.baseUrl": { "type": "string", "default": "https://generativelanguage.googleapis.com/v1beta/openai", "description": "Google Gemini API base URL." },
-				"localsatur.providers.gemini.model": { "type": "string", "default": "", "description": "Selected Gemini model." },
-				"localsatur.providers.gemini.apiKey": { "type": "string", "default": "", "description": "Google Gemini API key." },
-				"localsatur.providers.deepseek.baseUrl": { "type": "string", "default": "https://api.deepseek.com/v1", "description": "DeepSeek API base URL." },
-				"localsatur.providers.deepseek.model": { "type": "string", "default": "", "description": "Selected DeepSeek model." },
-				"localsatur.providers.deepseek.apiKey": { "type": "string", "default": "", "description": "DeepSeek API key." },
-				"localsatur.providers.openrouter.baseUrl": { "type": "string", "default": "https://openrouter.ai/api/v1", "description": "OpenRouter API base URL." },
-				"localsatur.providers.openrouter.model": { "type": "string", "default": "", "description": "Selected OpenRouter model." },
-				"localsatur.providers.openrouter.apiKey": { "type": "string", "default": "", "description": "OpenRouter API key." },
-				"localsatur.providers.openrouter.supportsTools": { "type": "boolean", "description": "Override tool-calling support for OpenRouter models." },
-				"localsatur.providers.requesty.baseUrl": { "type": "string", "default": "https://router.requesty.ai/v1", "description": "Requesty API base URL." },
-				"localsatur.providers.requesty.model": { "type": "string", "default": "", "description": "Selected Requesty model." },
-				"localsatur.providers.requesty.apiKey": { "type": "string", "default": "", "description": "Requesty API key." },
-				"localsatur.providers.nvidia.baseUrl": { "type": "string", "default": "https://integrate.api.nvidia.com/v1", "description": "NVIDIA NIM API base URL." },
-				"localsatur.providers.nvidia.model": { "type": "string", "default": "", "description": "Selected NVIDIA NIM model." },
-				"localsatur.providers.nvidia.apiKey": { "type": "string", "default": "", "description": "NVIDIA NIM API key." },
-				"localsatur.providers.groq.baseUrl": { "type": "string", "default": "https://api.groq.com/openai/v1", "description": "Groq API base URL." },
-				"localsatur.providers.groq.model": { "type": "string", "default": "", "description": "Selected Groq model." },
-				"localsatur.providers.groq.apiKey": { "type": "string", "default": "", "description": "Groq API key." },
-				"localsatur.providers.together.baseUrl": { "type": "string", "default": "https://api.together.xyz/v1", "description": "Together AI API base URL." },
-				"localsatur.providers.together.model": { "type": "string", "default": "", "description": "Selected Together AI model." },
-				"localsatur.providers.together.apiKey": { "type": "string", "default": "", "description": "Together AI API key." },
-				"localsatur.providers.fireworks.baseUrl": { "type": "string", "default": "https://api.fireworks.ai/inference/v1", "description": "Fireworks AI API base URL." },
-				"localsatur.providers.fireworks.model": { "type": "string", "default": "", "description": "Selected Fireworks AI model." },
-				"localsatur.providers.fireworks.apiKey": { "type": "string", "default": "", "description": "Fireworks AI API key." },
-				"localsatur.providers.cerebras.baseUrl": { "type": "string", "default": "https://api.cerebras.ai/v1", "description": "Cerebras API base URL." },
-				"localsatur.providers.cerebras.model": { "type": "string", "default": "", "description": "Selected Cerebras model." },
-				"localsatur.providers.cerebras.apiKey": { "type": "string", "default": "", "description": "Cerebras API key." },
-				"localsatur.providers.siliconflow.baseUrl": { "type": "string", "default": "https://api.siliconflow.cn/v1", "description": "SiliconFlow API base URL." },
-				"localsatur.providers.siliconflow.model": { "type": "string", "default": "", "description": "Selected SiliconFlow model." },
-				"localsatur.providers.siliconflow.apiKey": { "type": "string", "default": "", "description": "SiliconFlow API key." },
-				"localsatur.providers.freeai.baseUrl": { "type": "string", "default": "https://api.free.ai/v1", "description": "Free.ai API base URL." },
-				"localsatur.providers.freeai.model": { "type": "string", "default": "", "description": "Selected Free.ai model." },
-				"localsatur.providers.freeai.apiKey": { "type": "string", "default": "", "description": "Free.ai API key." },
-				"localsatur.providers.lmstudio.baseUrl": { "type": "string", "default": "http://localhost:1234/v1", "description": "LM Studio API base URL." },
-				"localsatur.providers.lmstudio.model": { "type": "string", "default": "", "description": "Selected LM Studio model." },
-				"localsatur.providers.vllm.baseUrl": { "type": "string", "default": "http://localhost:8000/v1", "description": "vLLM API base URL." },
-				"localsatur.providers.vllm.model": { "type": "string", "default": "", "description": "Selected vLLM model." },
-				"localsatur.providers.custom.baseUrl": { "type": "string", "default": "", "description": "Custom OpenAI-compatible API base URL." },
-				"localsatur.providers.custom.model": { "type": "string", "default": "", "description": "Selected custom provider model." },
-				"localsatur.providers.custom.apiKey": { "type": "string", "default": "", "description": "Custom provider API key." },
-				"localsatur.customProviders": { "type": "array", "default": [], "description": "Custom OpenAI-compatible providers.", "items": { "type": "object" } },
-				"localsatur.removedProviders": { "type": "array", "default": [], "description": "Built-in providers hidden by the user.", "items": { "type": "string" } },
-				"localsatur.modelToolSupport": { "type": "object", "default": {}, "additionalProperties": { "type": "boolean" }, "description": "Per-model tool support overrides." },
-				"localsatur.agent.maxIterations": { "type": "number", "default": 0, "minimum": 0, "maximum": 50, "description": "Maximum Agent iterations per round." },
-				"localsatur.agent.modeIterationBudgets": { "type": "object", "default": {}, "description": "Per-mode iteration budgets." },
-				"localsatur.agent.softWarningThreshold": { "type": "number", "default": 0.8, "minimum": 0.5, "maximum": 0.95, "description": "Iteration usage fraction that shows a consolidation warning." },
-				"localsatur.agent.autoContinuation": { "type": "boolean", "default": true, "description": "Automatically continue resumable Agent work." },
-				"localsatur.agent.maxContinuationRounds": { "type": "number", "default": 5, "minimum": 0, "maximum": 20, "description": "Maximum automatic continuation rounds." },
-				"localsatur.agent.checkpointBeforeStop": { "type": "boolean", "default": true, "description": "Save a checkpoint whenever an Agent run stops." },
-				"localsatur.agent.progressMonitoring": { "type": "boolean", "default": true, "description": "Track Agent progress and repeated no-progress turns." },
-				"localsatur.agent.repeatedToolCallDetection": { "type": "boolean", "default": true, "description": "Block repeated identical Agent tool calls." },
-				"localsatur.agent.maxExecutionMinutes": { "type": "number", "default": 0, "minimum": 0, "maximum": 1440, "description": "Wall-clock limit for an Agent run." },
-				"localsatur.agent.tokenBudget": { "type": "number", "default": 0, "minimum": 0, "description": "Task-wide token budget." },
-				"localsatur.agent.costBudgetUsd": { "type": "number", "default": 0, "minimum": 0, "description": "Task-wide provider cost budget in USD." },
-				"localsatur.agent.maxConsecutiveNoProgress": { "type": "number", "default": 6, "minimum": 0, "maximum": 100, "description": "Consecutive no-progress attempts allowed." },
-				"localsatur.agent.maxInvestigationCalls": { "type": "number", "default": 12, "minimum": 1, "description": "Investigation tool calls allowed before implementation or reporting." },
-				"localsatur.agent.maxOutputTokens": { "type": "number", "default": 8192, "minimum": 1, "description": "Maximum output tokens requested from the provider." },
-				"localsatur.agent.providerTimeoutSeconds": { "type": "number", "default": 300, "minimum": 1, "description": "Provider request timeout." },
-				"localsatur.agent.permissionMode": { "type": "string", "default": "manual", "enum": ["manual", "assisted", "allow-all"], "description": "Agent permission policy." },
-				"localsatur.agent.terminalSandbox": { "type": "boolean", "default": false, "description": "Constrain terminal commands to the workspace." },
-				"localsatur.terminal.timeoutSeconds": { "type": "number", "default": 120, "minimum": 1, "description": "Terminal command timeout." },
-				"localsatur.files.allowSensitiveFiles": { "type": "boolean", "default": false, "description": "Allow Agent access to sensitive files." },
-				"localsatur.files.exclude": { "type": "array", "default": [], "items": { "type": "string" }, "description": "Workspace paths excluded from file tools." },
-				"localsatur.files.maxFileSize": { "type": "number", "default": 1048576, "minimum": 1, "description": "Maximum file size for reads." },
-				"localsatur.workspace.followActiveEditor": { "type": "boolean", "default": true, "description": "Follow the active editor folder in multi-root workspaces." },
-				"localsatur.mcp.servers": { "type": "array", "default": [], "description": "Configured MCP servers.", "items": { "type": "object" } },
-				"localsatur.mcp.startTimeout": { "type": "number", "default": 10000, "minimum": 1, "description": "MCP server startup timeout." },
-				"localsatur.mcp.callTimeout": { "type": "number", "default": 60000, "minimum": 1, "description": "MCP tool call timeout." },
-				"localsatur.rea.enabled": { "type": "boolean", "default": false, "description": "Enable Reverse Engineer Anything." },
-				"localsatur.rea.version": { "type": "string", "default": "6.9.0", "description": "Required REA version." },
-				"localsatur.rea.autoStart": { "type": "boolean", "default": true, "description": "Start REA automatically." },
-				"localsatur.rea.useInChat": { "type": "boolean", "default": true, "description": "Expose REA tools to Agent mode." },
-				"localsatur.rea.phpImplementation": { "type": "boolean", "default": true, "description": "Expose REA PHP implementation tools." },
-				"localsatur.php.enabled": { "type": "boolean", "default": false, "description": "Enable PHP reverse-engineering integration." },
-				"localsatur.php.useInChat": { "type": "boolean", "default": true, "description": "Expose PHP tools to Agent mode." },
-				"localsatur.php.autoStart": { "type": "boolean", "default": true, "description": "Start the PHP MCP server automatically." },
-				"localsatur.php.phpPath": { "type": "string", "default": "", "description": "PHP executable path." },
-				"localsatur.php.phpVersion": { "type": "string", "default": "", "description": "Required PHP version." },
-				"localsatur.php.composerPath": { "type": "string", "default": "", "description": "Composer executable path." },
-				"localsatur.php.analysisDepth": { "type": "string", "default": "standard", "enum": ["shallow", "standard", "deep"], "description": "PHP analysis depth." },
-				"localsatur.php.frameworkDetection": { "type": "boolean", "default": true, "description": "Detect PHP frameworks." },
-				"localsatur.php.staticAnalysis": { "type": "boolean", "default": true, "description": "Enable available PHP static analysis." },
-				"localsatur.php.securityAnalysis": { "type": "boolean", "default": true, "description": "Enable PHP security analysis." },
-				"localsatur.php.maxProjectSizeMb": { "type": "number", "default": 200, "minimum": 1, "description": "Maximum PHP project size in megabytes." },
-				"localsatur.php.analysisTimeout": { "type": "number", "default": 120, "minimum": 1, "description": "PHP analysis timeout in seconds." },
-				"localsatur.php.connectionTimeout": { "type": "number", "default": 10, "minimum": 1, "description": "PHP MCP connection timeout in seconds." }
+				"localsatur.ollama.host": {
+					"type": "string",
+					"default": "http://localhost:11434",
+					"description": "Ollama server URL."
+				},
+				"localsatur.ollama.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected Ollama model."
+				},
+				"localsatur.ollama.temperature": {
+					"type": "number",
+					"default": 0.2,
+					"minimum": 0,
+					"maximum": 2,
+					"description": "Ollama sampling temperature."
+				},
+				"localsatur.ollama.contextLength": {
+					"type": "number",
+					"default": 16384,
+					"minimum": 1,
+					"description": "Ollama context window size."
+				},
+				"localsatur.ollama.thinking": {
+					"type": "boolean",
+					"default": false,
+					"description": "Enable Ollama reasoning/thinking output when supported."
+				},
+				"localsatur.opencode.cliPath": {
+					"type": "string",
+					"default": "opencode",
+					"description": "OpenCode CLI executable or path."
+				},
+				"localsatur.opencode.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected OpenCode CLI model."
+				},
+				"localsatur.opencode.timeoutSeconds": {
+					"type": "number",
+					"default": 300,
+					"minimum": 1,
+					"description": "OpenCode invocation timeout."
+				},
+				"localsatur.providers.openai.baseUrl": {
+					"type": "string",
+					"default": "https://api.openai.com/v1",
+					"description": "OpenAI API base URL."
+				},
+				"localsatur.providers.openai.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected OpenAI model."
+				},
+				"localsatur.providers.openai.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "OpenAI API key."
+				},
+				"localsatur.providers.anthropic.baseUrl": {
+					"type": "string",
+					"default": "https://api.anthropic.com",
+					"description": "Anthropic API base URL."
+				},
+				"localsatur.providers.anthropic.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected Anthropic model."
+				},
+				"localsatur.providers.anthropic.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "Anthropic API key."
+				},
+				"localsatur.providers.gemini.baseUrl": {
+					"type": "string",
+					"default": "https://generativelanguage.googleapis.com/v1beta/openai",
+					"description": "Google Gemini API base URL."
+				},
+				"localsatur.providers.gemini.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected Gemini model."
+				},
+				"localsatur.providers.gemini.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "Google Gemini API key."
+				},
+				"localsatur.providers.deepseek.baseUrl": {
+					"type": "string",
+					"default": "https://api.deepseek.com/v1",
+					"description": "DeepSeek API base URL."
+				},
+				"localsatur.providers.deepseek.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected DeepSeek model."
+				},
+				"localsatur.providers.deepseek.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "DeepSeek API key."
+				},
+				"localsatur.providers.openrouter.baseUrl": {
+					"type": "string",
+					"default": "https://openrouter.ai/api/v1",
+					"description": "OpenRouter API base URL."
+				},
+				"localsatur.providers.openrouter.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected OpenRouter model."
+				},
+				"localsatur.providers.openrouter.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "OpenRouter API key."
+				},
+				"localsatur.providers.openrouter.supportsTools": {
+					"type": "boolean",
+					"description": "Override tool-calling support for OpenRouter models."
+				},
+				"localsatur.providers.requesty.baseUrl": {
+					"type": "string",
+					"default": "https://router.requesty.ai/v1",
+					"description": "Requesty API base URL."
+				},
+				"localsatur.providers.requesty.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected Requesty model."
+				},
+				"localsatur.providers.requesty.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "Requesty API key."
+				},
+				"localsatur.providers.nvidia.baseUrl": {
+					"type": "string",
+					"default": "https://integrate.api.nvidia.com/v1",
+					"description": "NVIDIA NIM API base URL."
+				},
+				"localsatur.providers.nvidia.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected NVIDIA NIM model."
+				},
+				"localsatur.providers.nvidia.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "NVIDIA NIM API key."
+				},
+				"localsatur.providers.groq.baseUrl": {
+					"type": "string",
+					"default": "https://api.groq.com/openai/v1",
+					"description": "Groq API base URL."
+				},
+				"localsatur.providers.groq.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected Groq model."
+				},
+				"localsatur.providers.groq.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "Groq API key."
+				},
+				"localsatur.providers.together.baseUrl": {
+					"type": "string",
+					"default": "https://api.together.xyz/v1",
+					"description": "Together AI API base URL."
+				},
+				"localsatur.providers.together.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected Together AI model."
+				},
+				"localsatur.providers.together.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "Together AI API key."
+				},
+				"localsatur.providers.fireworks.baseUrl": {
+					"type": "string",
+					"default": "https://api.fireworks.ai/inference/v1",
+					"description": "Fireworks AI API base URL."
+				},
+				"localsatur.providers.fireworks.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected Fireworks AI model."
+				},
+				"localsatur.providers.fireworks.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "Fireworks AI API key."
+				},
+				"localsatur.providers.cerebras.baseUrl": {
+					"type": "string",
+					"default": "https://api.cerebras.ai/v1",
+					"description": "Cerebras API base URL."
+				},
+				"localsatur.providers.cerebras.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected Cerebras model."
+				},
+				"localsatur.providers.cerebras.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "Cerebras API key."
+				},
+				"localsatur.providers.siliconflow.baseUrl": {
+					"type": "string",
+					"default": "https://api.siliconflow.cn/v1",
+					"description": "SiliconFlow API base URL."
+				},
+				"localsatur.providers.siliconflow.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected SiliconFlow model."
+				},
+				"localsatur.providers.siliconflow.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "SiliconFlow API key."
+				},
+				"localsatur.providers.freeai.baseUrl": {
+					"type": "string",
+					"default": "https://api.free.ai/v1",
+					"description": "Free.ai API base URL."
+				},
+				"localsatur.providers.freeai.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected Free.ai model."
+				},
+				"localsatur.providers.freeai.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "Free.ai API key."
+				},
+				"localsatur.providers.lmstudio.baseUrl": {
+					"type": "string",
+					"default": "http://localhost:1234/v1",
+					"description": "LM Studio API base URL."
+				},
+				"localsatur.providers.lmstudio.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected LM Studio model."
+				},
+				"localsatur.providers.vllm.baseUrl": {
+					"type": "string",
+					"default": "http://localhost:8000/v1",
+					"description": "vLLM API base URL."
+				},
+				"localsatur.providers.vllm.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected vLLM model."
+				},
+				"localsatur.providers.custom.baseUrl": {
+					"type": "string",
+					"default": "",
+					"description": "Custom OpenAI-compatible API base URL."
+				},
+				"localsatur.providers.custom.model": {
+					"type": "string",
+					"default": "",
+					"description": "Selected custom provider model."
+				},
+				"localsatur.providers.custom.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "Custom provider API key."
+				},
+				"localsatur.customProviders": {
+					"type": "array",
+					"default": [],
+					"description": "Custom OpenAI-compatible providers.",
+					"items": {
+						"type": "object"
+					}
+				},
+				"localsatur.removedProviders": {
+					"type": "array",
+					"default": [],
+					"description": "Built-in providers hidden by the user.",
+					"items": {
+						"type": "string"
+					}
+				},
+				"localsatur.modelToolSupport": {
+					"type": "object",
+					"default": {},
+					"additionalProperties": {
+						"type": "boolean"
+					},
+					"description": "Per-model tool support overrides."
+				},
+				"localsatur.agent.maxIterations": {
+					"type": "number",
+					"default": 0,
+					"minimum": 0,
+					"maximum": 50,
+					"description": "Maximum Agent iterations per round."
+				},
+				"localsatur.agent.modeIterationBudgets": {
+					"type": "object",
+					"default": {},
+					"description": "Per-mode iteration budgets."
+				},
+				"localsatur.agent.softWarningThreshold": {
+					"type": "number",
+					"default": 0.8,
+					"minimum": 0.5,
+					"maximum": 0.95,
+					"description": "Iteration usage fraction that shows a consolidation warning."
+				},
+				"localsatur.agent.autoContinuation": {
+					"type": "boolean",
+					"default": true,
+					"description": "Automatically continue resumable Agent work."
+				},
+				"localsatur.agent.maxContinuationRounds": {
+					"type": "number",
+					"default": 5,
+					"minimum": 0,
+					"maximum": 20,
+					"description": "Maximum automatic continuation rounds."
+				},
+				"localsatur.agent.checkpointBeforeStop": {
+					"type": "boolean",
+					"default": true,
+					"description": "Save a checkpoint whenever an Agent run stops."
+				},
+				"localsatur.agent.progressMonitoring": {
+					"type": "boolean",
+					"default": true,
+					"description": "Track Agent progress and repeated no-progress turns."
+				},
+				"localsatur.agent.repeatedToolCallDetection": {
+					"type": "boolean",
+					"default": true,
+					"description": "Block repeated identical Agent tool calls."
+				},
+				"localsatur.agent.maxExecutionMinutes": {
+					"type": "number",
+					"default": 0,
+					"minimum": 0,
+					"maximum": 1440,
+					"description": "Wall-clock limit for an Agent run."
+				},
+				"localsatur.agent.tokenBudget": {
+					"type": "number",
+					"default": 0,
+					"minimum": 0,
+					"description": "Task-wide token budget."
+				},
+				"localsatur.agent.costBudgetUsd": {
+					"type": "number",
+					"default": 0,
+					"minimum": 0,
+					"description": "Task-wide provider cost budget in USD."
+				},
+				"localsatur.agent.maxConsecutiveNoProgress": {
+					"type": "number",
+					"default": 6,
+					"minimum": 0,
+					"maximum": 100,
+					"description": "Consecutive no-progress attempts allowed."
+				},
+				"localsatur.agent.maxInvestigationCalls": {
+					"type": "number",
+					"default": 12,
+					"minimum": 1,
+					"description": "Investigation tool calls allowed before implementation or reporting."
+				},
+				"localsatur.agent.maxOutputTokens": {
+					"type": "number",
+					"default": 8192,
+					"minimum": 1,
+					"description": "Maximum output tokens requested from the provider."
+				},
+				"localsatur.agent.providerTimeoutSeconds": {
+					"type": "number",
+					"default": 300,
+					"minimum": 1,
+					"description": "Provider request timeout."
+				},
+				"localsatur.agent.permissionMode": {
+					"type": "string",
+					"default": "manual",
+					"enum": [
+						"manual",
+						"assisted",
+						"allow-all"
+					],
+					"description": "Agent permission policy."
+				},
+				"localsatur.agent.terminalSandbox": {
+					"type": "boolean",
+					"default": false,
+					"description": "Constrain terminal commands to the workspace."
+				},
+				"localsatur.terminal.timeoutSeconds": {
+					"type": "number",
+					"default": 120,
+					"minimum": 1,
+					"description": "Terminal command timeout."
+				},
+				"localsatur.files.allowSensitiveFiles": {
+					"type": "boolean",
+					"default": false,
+					"description": "Allow Agent access to sensitive files."
+				},
+				"localsatur.files.exclude": {
+					"type": "array",
+					"default": [],
+					"items": {
+						"type": "string"
+					},
+					"description": "Workspace paths excluded from file tools."
+				},
+				"localsatur.files.maxFileSize": {
+					"type": "number",
+					"default": 1048576,
+					"minimum": 1,
+					"description": "Maximum file size for reads."
+				},
+				"localsatur.workspace.followActiveEditor": {
+					"type": "boolean",
+					"default": true,
+					"description": "Follow the active editor folder in multi-root workspaces."
+				},
+				"localsatur.mcp.servers": {
+					"type": "array",
+					"default": [],
+					"description": "Configured MCP servers.",
+					"items": {
+						"type": "object"
+					}
+				},
+				"localsatur.mcp.startTimeout": {
+					"type": "number",
+					"default": 10000,
+					"minimum": 1,
+					"description": "MCP server startup timeout."
+				},
+				"localsatur.mcp.callTimeout": {
+					"type": "number",
+					"default": 60000,
+					"minimum": 1,
+					"description": "MCP tool call timeout."
+				},
+				"localsatur.rea.enabled": {
+					"type": "boolean",
+					"default": false,
+					"description": "Enable Reverse Engineer Anything."
+				},
+				"localsatur.rea.version": {
+					"type": "string",
+					"default": "6.9.0",
+					"description": "Required REA version."
+				},
+				"localsatur.rea.autoStart": {
+					"type": "boolean",
+					"default": true,
+					"description": "Start REA automatically."
+				},
+				"localsatur.rea.useInChat": {
+					"type": "boolean",
+					"default": true,
+					"description": "Expose REA tools to Agent mode."
+				},
+				"localsatur.rea.phpImplementation": {
+					"type": "boolean",
+					"default": true,
+					"description": "Expose REA PHP implementation tools."
+				},
+				"localsatur.php.enabled": {
+					"type": "boolean",
+					"default": false,
+					"description": "Enable PHP reverse-engineering integration."
+				},
+				"localsatur.php.useInChat": {
+					"type": "boolean",
+					"default": true,
+					"description": "Expose PHP tools to Agent mode."
+				},
+				"localsatur.php.autoStart": {
+					"type": "boolean",
+					"default": true,
+					"description": "Start the PHP MCP server automatically."
+				},
+				"localsatur.php.phpPath": {
+					"type": "string",
+					"default": "",
+					"description": "PHP executable path."
+				},
+				"localsatur.php.phpVersion": {
+					"type": "string",
+					"default": "",
+					"description": "Required PHP version."
+				},
+				"localsatur.php.composerPath": {
+					"type": "string",
+					"default": "",
+					"description": "Composer executable path."
+				},
+				"localsatur.php.analysisDepth": {
+					"type": "string",
+					"default": "standard",
+					"enum": [
+						"shallow",
+						"standard",
+						"deep"
+					],
+					"description": "PHP analysis depth."
+				},
+				"localsatur.php.frameworkDetection": {
+					"type": "boolean",
+					"default": true,
+					"description": "Detect PHP frameworks."
+				},
+				"localsatur.php.staticAnalysis": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable available PHP static analysis."
+				},
+				"localsatur.php.securityAnalysis": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable PHP security analysis."
+				},
+				"localsatur.php.maxProjectSizeMb": {
+					"type": "number",
+					"default": 200,
+					"minimum": 1,
+					"description": "Maximum PHP project size in megabytes."
+				},
+				"localsatur.php.analysisTimeout": {
+					"type": "number",
+					"default": 120,
+					"minimum": 1,
+					"description": "PHP analysis timeout in seconds."
+				},
+				"localsatur.php.connectionTimeout": {
+					"type": "number",
+					"default": 10,
+					"minimum": 1,
+					"description": "PHP MCP connection timeout in seconds."
+				}
 			}
 		}
 	},
@@ -237,8 +695,10 @@
 		"compile": "tsc -p ./",
 		"watch": "tsc -watch -p ./",
 		"test": "vscode-test",
-		"vscode:prepublish": "npm run compile",
-		"package": "vsce package"
+		"bundle": "node esbuild.js --production && node -e \"require('node:fs').copyFileSync('dist/extension.js', 'out/extension.js')\"",
+		"vscode:prepublish": "npm run compile && npm run bundle",
+		"package": "vsce package",
+		"lint": "eslint src --ignore-pattern src/extension"
 	},
 	"devDependencies": {
 		"@types/mocha": "^10.0.10",
@@ -246,8 +706,12 @@
 		"@types/vscode": "^1.90.0",
 		"@vscode/test-cli": "^0.0.16",
 		"@vscode/test-electron": "^4.0.0",
+		"@vscode/vsce": "^4.1.1",
+		"esbuild": "^0.28.2",
+		"eslint": "^10.17.0",
 		"mocha": "^12.0.3",
-		"typescript": "^5.4.0"
+		"typescript": "^5.4.0",
+		"typescript-eslint": "^8.79.0"
 	},
 	"dependencies": {
 		"undici": "^8.14.1"
